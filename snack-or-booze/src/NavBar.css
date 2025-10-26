@@ -1,0 +1,59 @@
+/* =====================================================
+   NavBar.css — styling for the top navigation bar
+   -----------------------------------------------------
+   Uses a rich emerald gradient background and glowing
+   green accents for active links.
+   ===================================================== */
+
+/* ====== Navbar Container ======
+   - Sets fixed height to match layout spacing
+   - Adds a deep green vertical gradient for depth
+   - Adds a subtle shadow and lighter green border accent */
+.navbar {
+  height: 64px;
+  background: linear-gradient(180deg, #065f46, #047857); /* emerald-700 → emerald-600 */
+  border-bottom: 2px solid #34d399; /* emerald-400 accent line */
+  box-shadow: 0 6px 18px rgba(4, 120, 87, 0.25); /* subtle drop shadow */
+}
+
+/* ====== Brand (site title) ======
+   - Bright mint text to contrast against dark green
+   - Bold weight and slight letter spacing for readability */
+.navbar .navbar-brand {
+  color: #ecfdf5 !important; /* mint-50 */
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+
+/* ====== Nav Links (default state) ======
+   - Soft mint text color
+   - Slight padding and rounded corners for better hit area
+   - Transition effects for hover feedback */
+.navbar .nav-link {
+  color: #d1fae5 !important; /* mint-100 */
+  padding: 0.45rem 0.8rem;
+  border-radius: 10px;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    transform 0.08s ease;
+}
+
+/* ====== Nav Links (hover state) ======
+   - Brightens the text color and adds translucent background
+   - Lifts the link slightly with a translate transform */
+.navbar .nav-link:hover {
+  color: #ffffff !important;
+  background: rgba(236, 253, 245, 0.18);
+  transform: translateY(-1px);
+}
+
+/* ====== Nav Links (active route) ======
+   - Uses bright emerald background (matches theme accent)
+   - Darker green text for contrast
+   - Soft glow effect via box-shadow */
+.navbar .nav-link.active {
+  background: #10b981; /* emerald-500 */
+  color: #053a2b !important; /* very dark green text for contrast */
+  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.35);
+}

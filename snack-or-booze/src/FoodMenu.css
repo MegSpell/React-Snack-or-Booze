@@ -1,0 +1,110 @@
+/* =====================================================
+   FoodMenu.css — styling for the Snacks and Drinks pages
+   -----------------------------------------------------
+   Controls the look of the list layout and card rows
+   that show each snack or drink item.
+   ===================================================== */
+
+/* Optional: page background color.
+   Using rgba(16,185,129) gives a solid green base;
+   you can tone this down with an alpha value if you
+   prefer a lighter background (e.g., rgba(16,185,129,0.15)). */
+body {
+  background-color: rgba(16, 185, 129,0.7);
+}
+
+/* ====== Menu List Wrapper ====== */
+/* Adds consistent padding around the list section. */
+.Menu {
+  padding: 1.1rem;
+}
+
+/* ====== Section Heading ====== */
+/* Flex layout allows heading text and icon to align nicely. */
+.Menu h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+  font-weight: 800;
+}
+
+/* Decorative circular icon before the heading.
+   Uses a radial gradient in emerald tones to match theme. */
+.Menu h3::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #34d399, #10b981);
+  box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.15);
+}
+
+/* ====== List Grid Layout ====== */
+/* Removes default list styles and sets up a modern
+   CSS grid layout with even spacing between cards. */
+.Menu .list-group {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+/* ====== Each Card Row ====== */
+/* Styles every item in the list to look like a small card.
+   Using flex ensures the text stays on the left and
+   the arrow (added via ::after) stays on the right. */
+.Menu .list-group-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #cfcdcd;            /* light gray base; adjust for contrast */
+  border: 5px solid var(--border); /* uses theme border color */
+  border-radius: 14px;
+  padding: 0.95rem 1.1rem;
+  box-shadow: var(--shadow);
+  transition:
+    transform 0.1s ease,
+    box-shadow 0.15s ease,
+    border-color 0.15s ease;
+}
+
+/* On hover, make the card “lift” slightly with a shadow,
+   and shift the border color to a soft mint green. */
+.Menu .list-group-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+  border-color: #a7f3d0; /* emerald-200 */
+}
+
+/* ====== Link Styling ====== */
+/* The left-hand link (item name) should look clean and bold. */
+.Menu .list-group-item a {
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* Slightly darken the green accent when hovering a link. */
+.Menu .list-group-item a:hover {
+  color: var(--accent-dark);
+  text-decoration: none;
+}
+
+/* ====== Decorative Chevron Arrow ====== */
+/* Adds a subtle "›" arrow on the right side of each card.
+   Moves and changes color when the card is hovered. */
+.Menu .list-group-item::after {
+  content: "›";
+  font-size: 1.25rem;
+  color: var(--muted);
+  margin-left: 0.75rem;
+  transition:
+    transform 0.12s ease,
+    color 0.15s ease;
+}
+
+.Menu .list-group-item:hover::after {
+  transform: translateX(4px);
+  color: var(--accent);
+}

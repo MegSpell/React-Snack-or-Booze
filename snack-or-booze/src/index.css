@@ -1,0 +1,75 @@
+/* =====================================================
+   index.css — Global Styles and Theme Variables
+   -----------------------------------------------------
+   This file defines all global color variables, typography,
+   spacing, and accessibility helpers. Every other CSS file
+   pulls its colors and shadows from these variables so the
+   entire site stays consistent.
+   ===================================================== */
+
+/* ====== Base & Theme Tokens (Green Theme) ======
+   Define CSS custom properties (variables) that can
+   be reused throughout the app. Changing one here
+   updates colors everywhere automatically. */
+:root {
+  --bg: #ecfdf5;            /* soft mint background */
+  --panel: #ffffff;         /* white cards/panels */
+  --text: #0f172a;          /* dark slate for main text */
+  --muted: #475569;         /* grayish text for secondary info */
+  --accent: #10b981;        /* emerald-500: primary green accent */
+  --accent-dark: #059669;   /* emerald-600: hover/dark version */
+  --accent-ring: 0 0 0 3px rgba(16,185,129,.35); /* focus ring outline */
+  --border: #e2e8f0;        /* light gray border */
+  --radius: 14px;           /* consistent rounded corners */
+  --shadow: 0 12px 30px rgba(2,6,23,.08);        /* default subtle shadow */
+  --shadow-hover: 0 16px 36px rgba(2,6,23,.12);  /* deeper shadow on hover */
+}
+
+/* ====== Global Box Model ======
+   Ensures all elements (and their pseudo-elements)
+   use border-box sizing so padding/borders don't
+   break layouts. */
+html,
+body,
+#root {
+  height: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ====== Base Body Styling ======
+   Sets default font, background, and text color.
+   The font stack uses system fonts for performance
+   and consistent cross-platform rendering. */
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+}
+
+/* ====== Layout Container ======
+   Provides a max width for content sections and
+   centralizes them on the page. */
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 1.25rem;
+}
+
+/* ====== Accessibility: Focus Indicator ======
+   Gives keyboard users a clear visible focus ring
+   when tabbing through interactive elements.
+   Removes the default browser outline and uses
+   the green accent color for consistency. */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--accent-ring);
+  border-radius: 10px;
+}

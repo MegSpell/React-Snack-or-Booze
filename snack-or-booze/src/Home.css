@@ -1,0 +1,50 @@
+/* =====================================================
+   Home.css — styles for the main home / landing page
+   -----------------------------------------------------
+   Handles the full-screen background image, transparent
+   card overlay, and themed badge for item counts.
+   ===================================================== */
+
+/* ====== Full background image container ======
+   - Uses the café photo as a fixed background that
+     covers the entire visible area (minus navbar height).
+   - `display:flex` centers the card both vertically
+     and horizontally on the page. */
+.Home-background {
+  background-image: url("./images/home-background.jpg"); /* relative to src/Home.css */
+  background-size: cover;           /* fills screen without stretching */
+  background-position: center;      /* keeps subject centered when resizing */
+  background-attachment: fixed;     /* creates a subtle parallax feel */
+  min-height: calc(100vh - 64px);   /* ensures it fills full viewport minus navbar */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;                    /* spacing around card on small screens */
+}
+
+/* ====== Transparent green overlay card ======
+   - This section holds all the Home page text.
+   - The rgba() background gives a soft, glassy mint tint
+     so text remains readable while still showing the image.
+   - Rounded corners and a drop shadow lift it visually. */
+.Home-card {
+  background: rgba(240, 253, 244, 0.85); /* translucent mint-green */
+  border: 1px solid rgba(16, 185, 129, 0.25); /* subtle green border */
+  border-radius: 16px;                         /* rounded edges */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); /* soft depth shadow */
+}
+
+/* ====== Badge styling ======
+   - Displays the snack/drink counts in a pill-shaped badge.
+   - Uses a very light green background and border for subtle contrast.
+   - Inline-flex keeps the emoji and numbers aligned nicely in a row. */
+.Home-badge {
+  display: inline-flex;             /* horizontal layout */
+  gap: 12px;                        /* space between items */
+  padding: 10px 14px;
+  border-radius: 999px;             /* full pill shape */
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #065f46;                   /* dark green text for readability */
+  font-weight: 600;
+}
